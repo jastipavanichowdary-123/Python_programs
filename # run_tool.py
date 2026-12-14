@@ -1,17 +1,16 @@
 # run_tool.py
 
-from processor import clean_text, build_summary
+from processor import get_result
 
-# Input data
-raw_names = ["  bhavya  ", " aswini ", " priya "]
+def main():
+    marks = [85, 90, 78, 92, 88]
 
-# Process data using functions
-cleaned_names = [clean_text(name) for name in raw_names]
+    result = get_result(marks)
 
-# Build summary
-result = build_summary(cleaned_names)
+    print("Student Marks:", marks)
+    print("Total Marks:", result["total"])
+    print("Average Marks:", result["average"])
 
-# Print results near the main entry point
+
 if __name__ == "__main__":
-    print("Cleaned Names:", cleaned_names)
-    print("Summary:", result)
+    main()
